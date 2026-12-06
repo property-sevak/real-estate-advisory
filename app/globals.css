@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #0b1324;
+  color: #f8fafc;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, rgba(59, 130, 246, 0.12), transparent 24%), radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.06), transparent 20%), #0b1324;
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Modern Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b1324;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.55);
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.35);
+  color: #ffffff;
+}
+
+button,
+a {
+  transition: all 0.25s ease;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid rgba(96, 165, 250, 0.9);
+  outline-offset: 3px;
+}
+
+section {
+  position: relative;
+}
+
+.bg-glass {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.shadow-glow {
+  box-shadow: 0 10px 40px rgba(4, 10, 24, 0.55), 0 0 24px rgba(59, 130, 246, 0.07);
+}
+
+.glow-border {
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.18), 0 24px 60px rgba(59, 130, 246, 0.10);
+}
+
+@keyframes aurora {
+  0% {
+    transform: translate3d(-8%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-8%, 0%, 0) scale(1);
+  }
+}
+
+.aurora-shell {
+  background: linear-gradient(120deg, rgba(59, 130, 246, 0.08), rgba(14, 165, 233, 0.08), rgba(16, 185, 129, 0.05), rgba(11, 19, 36, 0));
+  filter: blur(24px);
+  animation: aurora 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-sky-300;
+  }
+  .professional-card {
+    @apply rounded-2xl border border-white/10 bg-slate-900/60 p-6 sm:p-8 backdrop-blur-md shadow-glow transition duration-300 hover:border-blue-400/35;
+  }
+  .primary-action {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 px-5 py-3 text-xs font-bold text-white transition hover:brightness-110 shadow-md;
+  }
+  .secondary-action {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-slate-900/80 px-5 py-3 text-xs font-semibold text-slate-200 hover:border-blue-400/40 hover:text-sky-200 transition;
+  }
+}
